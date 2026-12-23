@@ -30,9 +30,8 @@ test('no se difunden teléfonos ni respuestas individuales de archivos privados'
  assert.ok(html.includes('Rubén García Martín'),'El moderador comunicado es Rubén García Martín');
  assert.ok(html.includes('Cultura del Ayuntamiento'),'Debe constar la vinculación municipal');
  assert.ok(!html.includes('Raúl'),'No mantener la atribución anterior');
- assert.ok(!html.includes('651 963 794'));
- assert.ok(!html.includes('677905855'));
- assert.ok(!html.includes('agustin.gomez.jimenez.sspa@'));
+ assert.doesNotMatch(html,/(?<![\d.,#])[67]\d{2}[ .]?\d{2,3}[ .]?\d{2,3}(?:[ .]?\d{2})?(?![\d.,])/,'Sin teléfonos móviles');
+ assert.doesNotMatch(html,/[\w.]+\.sspa@/,'Sin correos corporativos personales');
 });
 test('cinco secciones interiores sin pestaña independiente Punto de partida',()=>{
  for(const id of ['programa','participantes','moderacion','proceso','practica']){
